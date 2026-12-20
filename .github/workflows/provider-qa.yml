@@ -8,7 +8,7 @@ on:
       core-ref:
         required: false
         type: string
-        default: ''
+        default: 5e7aacf9db9590bba4a29007f4a20956dd7c5a9b
       provider-ref:
         required: false
         type: string
@@ -41,6 +41,12 @@ jobs:
           ref: ${{ inputs.core-ref }}
           path: .qa-core
           persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Seddryck/DubUrl.BulkCopy
+          ref: 1022f550e7928491853e71d7d7b525485e8559d4
+          path: .qa-bulkcopy
+          persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -51,6 +57,18 @@ jobs:
         if: inputs.core-ref != ''
         shell: pwsh
         run: ./build/Prepare-CoreCandidate.ps1 -CoreRoot .qa-core -RepositoryRoot (Get-Location) -Version 0.89.0
+      - name: Prepare BulkCopy for shared provider QA
+        shell: pwsh
+        run: |
+          $feed = Join-Path (Get-Location) 'artifacts/core-feed'
+          dotnet pack .qa-bulkcopy/DubUrl.BulkCopy/DubUrl.BulkCopy.csproj -c Release -p:Version=0.89.0 -p:DubUrlVersion=0.89.0 -o $feed --nologo
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          [xml] $config = Get-Content NuGet.Config -Raw
+          $mapping = $config.SelectSingleNode("//packageSource[@key='candidate']")
+          $entry = $config.CreateElement('package')
+          $entry.SetAttribute('pattern', 'DubUrl.BulkCopy')
+          $mapping.AppendChild($entry) | Out-Null
+          $config.Save((Join-Path (Get-Location) 'NuGet.Config'))
       - name: Check QA suite input
         shell: pwsh
         env:
