@@ -1,0 +1,26 @@
+name: ADOMD provider QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ssastabular:
+    uses: ./.github/workflows/provider-qa.yml
+    with:
+      adomd-ref: ${{ github.sha }}
+      suite: ssastabular
+  ssasmultidim:
+    uses: ./.github/workflows/provider-qa.yml
+    with:
+      adomd-ref: ${{ github.sha }}
+      suite: ssasmultidim
+  powerbidesktop:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/provider-qa.yml
+    with:
+      adomd-ref: ${{ github.sha }}
+      suite: powerbidesktop
