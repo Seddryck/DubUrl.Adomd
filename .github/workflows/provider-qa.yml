@@ -69,6 +69,7 @@ jobs:
           $entry.SetAttribute('pattern', 'DubUrl.BulkCopy')
           $mapping.AppendChild($entry) | Out-Null
           $config.Save((Join-Path (Get-Location) 'NuGet.Config'))
+          "DubUrlBulkCopyVersion=0.89.0" >> $env:GITHUB_ENV
       - name: Check QA suite input
         shell: pwsh
         env:
