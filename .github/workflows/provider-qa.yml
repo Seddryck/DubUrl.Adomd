@@ -9,6 +9,11 @@ on:
         required: false
         type: string
         default: 5e7aacf9db9590bba4a29007f4a20956dd7c5a9b
+      bulkcopy-ref:
+        description: BulkCopy revision compatible with the selected Core revision.
+        type: string
+        required: false
+        default: 1022f550e7928491853e71d7d7b525485e8559d4
       provider-ref:
         required: false
         type: string
@@ -44,7 +49,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Seddryck/DubUrl.BulkCopy
-          ref: 1022f550e7928491853e71d7d7b525485e8559d4
+          ref: ${{ inputs.bulkcopy-ref }}
           path: .qa-bulkcopy
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
