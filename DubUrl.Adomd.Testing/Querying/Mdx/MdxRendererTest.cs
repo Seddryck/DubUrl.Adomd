@@ -1,4 +1,4 @@
-﻿using DubUrl.Adomd.Querying.Mdx;
+using DubUrl.Adomd.Querying.Mdx;
 using DubUrl.Adomd.Mapping;
 using DubUrl.Adomd.Wrappers;
 using DubUrl.Mapping;
@@ -14,6 +14,16 @@ namespace DubUrl.Adomd.Testing.Querying.Mdx;
 
 public class MdxRendererTest
 {
+    [Test]
+    public void MemberRetainsRawSegments()
+    {
+        string[] names = ["Fiscal.Calendar", "Month]"];
+        var identifier = new MdxQualifiedIdentifier(names);
+        names[1] = "changed";
+        Assert.That(identifier.Member, Is.EqualTo(new QueryModel.MdxMember(["Fiscal.Calendar", "Month]"])));
+        Assert.That(identifier.Member, Is.Not.EqualTo(new QueryModel.MdxMember(["Fiscal", "Calendar", "Month]"])));
+    }
+
     [TestCase("foo", "[foo]")]
     [TestCase("foo bar", "[foo bar]")]
     [TestCase("[a]]b]", "[[a]]]]b]]]")]

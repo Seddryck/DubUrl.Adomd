@@ -1,4 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <QueryModelVersion Condition="'$(QueryModelVersion)' == ''">0.1.0</QueryModelVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DubUrl.QueryModel" Version="$(QueryModelVersion)" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AnalysisServices.AdomdClient" Version="19.117.0" />
